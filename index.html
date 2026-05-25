@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMK Budi Bakti Ciwidey - Landing Page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS RESET & VARIABLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --primary-navy: #151B54;
+            --secondary-blue: #328CC1;
+            --accent-orange: #F4A340;
+            --white: #FFFFFF;
+            --black: #000000;
+            --gray-light: #F4F4F4;
+            --gray-text: #555555;
+            --card-gray: #CCCCCC;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--white);
+            color: var(--black);
+            line-height: 1.6;
+            max-width: 480px; /* Memastikan tampilan terkunci di skala mobile */
+            margin: 0 auto;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        h1, h2, h3, .headline-font {
+            font-family: 'Fira Sans', sans-serif;
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        /* NAVBAR */
+        nav {
+            background-color: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        nav .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        nav .logo-img {
+            width: 30px;
+            height: 30px;
+            object-fit: contain;
+        }
+
+        nav .logo {
+            font-weight: 700;
+            color: var(--primary-navy);
+            font-size: 1.1rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 15px;
+        }
+
+        nav ul li a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--primary-navy);
+        }
+
+        /* HERO SECTION */
+        #home {
+            background: linear-gradient(180deg, #CEE5F2 0%, var(--white) 100%);
+            text-align: center;
+            padding-top: 30px;
+        }
+
+        .hero-img-container {
+            width: 100%;
+            padding: 0 20px;
+            margin-bottom: 20px;
+        }
+
+        .hero-img-container img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .hero-title {
+            font-size: 1.8rem;
+            color: var(--black);
+            padding: 0 20px;
+            margin-bottom: 10px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            color: var(--primary-navy);
+            margin-bottom: 15px;
+            padding: 0 20px;
+        }
+
+        .hero-desc {
+            font-size: 1rem;
+            color: var(--gray-text);
+            margin-bottom: 25px;
+            padding: 0 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-navy);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+        }
+
+        /* TENTANG KAMI & AKREDITASI */
+        .about-section {
+            background-color: var(--white);
+            padding: 30px 20px;
+        }
+
+        .accreditation-box {
+            display: flex;
+            background-color: var(--primary-navy);
+            color: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            align-items: center;
+            position: relative;
+        }
+
+        .acc-badge {
+            background-color: var(--accent-orange);
+            color: var(--black);
+            width: 45%;
+            padding: 25px 15px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border-radius: 0 50% 50% 0 / 0 100% 100% 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 4px 0 10px rgba(0,0,0,0.15);
+            z-index: 2;
+        }
+
+        .acc-text {
+            width: 55%;
+            padding: 20px 15px;
+            font-size: 0.75rem;
+            z-index: 1;
+        }
+
+        .acc-text h3 {
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            color: var(--white);
+        }
+
+        .btn-profile {
+            display: inline-block;
+            margin-top: 10px;
+            background-color: #BEBEBE;
+            color: var(--black);
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .about-title-sub {
+            color: var(--secondary-blue);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .about-title {
+            font-size: 1.6rem;
+            color: var(--primary-navy);
+            margin-bottom: 5px;
+        }
+
+        .about-since {
+            font-size: 0.9rem;
+            color: var(--gray-text);
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .about-main-img {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .about-desc {
+            font-size: 0.9rem;
+            color: var(--black);
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        /* PROGRAM UNGGULAN */
+        .unggulan-section {
+            background-color: var(--gray-light);
+            padding: 30px 20px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--primary-navy);
+            text-align: center;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .unggulan-card {
+            background-color: var(--white);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .unggulan-top-row {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .unggulan-num {
+            background-color: var(--primary-navy);
+            color: var(--white);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .unggulan-content h4 {
+            font-size: 1rem;
+            color: var(--primary-navy);
+        }
+
+        .unggulan-card-img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .unggulan-card p {
+            font-size: 0.85rem;
+            color: var(--gray-text);
+        }
+
+        /* JURUSAN SECTION */
+        #jurusan {
+            padding: 30px 20px;
+            background-color: var(--white);
+        }
+
+        .jurusan-card {
+            border: 2px solid var(--primary-navy);
+            border-radius: 12px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .jurusan-header {
+            background-color: var(--primary-navy);
+            color: var(--white);
+            padding: 12px 15px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .jurusan-title-area {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .jurusan-header-icon {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+            filter: brightness(0) invert(1);
+        }
+
+        .jurusan-header span {
+            font-size: 0.75rem;
+            background-color: var(--accent-orange);
+            color: var(--black);
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        .jurusan-banner-img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .jurusan-body {
+            padding: 15px;
+        }
+
+        .jurusan-body p {
+            font-size: 0.9rem;
+            color: var(--black);
+        }
+
+        /* PROBLEM & SOLUTION */
+        .problem-section {
+            background-color: var(--primary-navy);
+            color: var(--white);
+            padding: 30px 20px;
+        }
+
+        .problem-box {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-left: 4px solid var(--accent-orange);
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .problem-text {
+            font-size: 0.85rem;
+            color: #FFD29D;
+            font-style: italic;
+            margin-bottom: 5px;
+        }
+
+        .solution-text {
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        /* BENEFITS SECTION */
+        .benefits-section {
+            padding: 30px 20px;
+            background-color: var(--white);
+        }
+
+        .benefit-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .benefit-item {
+            background-color: var(--gray-light);
+            padding: 15px;
+            border-radius: 8px;
+            border-top: 3px solid var(--secondary-blue);
+        }
+
+        .benefit-item h4 {
+            font-size: 0.95rem;
+            color: var(--primary-navy);
+            margin-bottom: 5px;
+        }
+
+        .benefit-item p {
+            font-size: 0.8rem;
+            color: var(--gray-text);
+            line-height: 1.4;
+        }
+
+        /* LANGKAH PENDAFTARAN */
+        .steps-section {
+            padding: 30px 20px;
+            background-color: var(--gray-light);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .step-card {
+            background-color: var(--card-gray);
+            border-radius: 12px;
+            padding: 15px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            min-height: 220px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .step-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: #333333;
+            color: var(--white);
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        .step-icon {
+            font-size: 2.5rem;
+            margin: 15px 0 10px 0;
+        }
+
+        .step-card h4 {
+            font-size: 0.85rem;
+            color: var(--black);
+            font-weight: 700;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .step-card p {
+            font-size: 0.75rem;
+            color: #333333;
+            line-height: 1.3;
+        }
+
+        /* TESTIMONI / SOCIAL PROOF */
+        .testi-section {
+            padding: 30px 20px;
+            background-color: var(--white);
+        }
+
+        .testi-card {
+            background-color: var(--gray-light);
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 5px solid var(--accent-orange);
+        }
+
+        .testi-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 12px;
+            border: 2px solid var(--primary-navy);
+        }
+
+        .testi-quote {
+            font-size: 0.9rem;
+            color: var(--black);
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .testi-profile {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .testi-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--primary-navy);
+        }
+
+        .testi-role {
+            font-size: 0.8rem;
+            color: var(--gray-text);
+        }
+
+        /* CALL TO ACTION FOOTER */
+        .cta-footer {
+            background-color: var(--accent-orange);
+            color: var(--black);
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        .cta-footer h2 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .cta-footer p {
+            font-size: 1rem;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .btn-whatsapp {
+            display: inline-block;
+            background-color: var(--primary-navy);
+            color: var(--white);
+            padding: 14px 35px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        /* CONTACT SECTION */
+        #contact {
+            background-color: #11153F;
+            color: var(--white);
+            padding: 25px 20px;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        #contact p {
+            margin-bottom: 5px;
+            color: #CCCCCC;
+        }
+
+        /* UTILITIES */
+        .text-center { text-align: center; }
+        .mb-20 { margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo-area">
+            <img src="logosekolah.jpeg" alt="Logo Sekolah" class="logo-img">
+            <div class="logo">SMK BBC</div>
+        </div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#jurusan">Jurusan</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section id="home">
+        <div class="hero-img-container">
+            <img src="posterppdb.jpeg" alt="Poster PPDB SMK Budi Bakti">
+        </div>
+        <h1 class="hero-title">Siap Raih Masa Depan Seru Bareng</h1>
+        <h2 class="hero-subtitle">SMK Budi Bakti Ciwidey!</h2>
+        <p class="hero-desc">Daftar sekarang dan raih masa depan terbaikmu!</p>
+        <div class="mb-20">
+            <a href="#jurusan" class="btn">Lihat Jurusan</a>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="accreditation-box">
+            <div class="acc-badge">
+                TERAKREDITASIGRADE<br>"A" [ UNGGUL ]
+            </div>
+            <div class="acc-text">
+                <h3>Commitment to Excellence</h3>
+                <p>Membentuk lulusan kompeten yang siap bersaing secara global dengan fondasi karakter disiplin dan unggul.</p>
+                <a href="https://psmk.jabarprov.go.id/profil-sekolah/20227934/SMKS-BUDI-BAKTI-CIWIDEY" target="_blank" class="btn-profile">LIHAT PROFIL SEKOLAH</a>
+            </div>
+        </div>
+
+        <div class="about-title-sub"><center>Pilih Sekolah Tepat, Raih Masa Depan Hebat</center></div>
+        <h2 class="about-title"><center>Tentang Kami</center></h2>
+        
+        <img src="fotosaaatupacara.jpeg" alt="Foto Saat Upacara" class="about-main-img">
+
+        <p class="about-desc">
+            <strong>SMK Budi Bakti Ciwidey</strong> adalah sekolah kejuruan swasta terakreditasi "A" yang berlokasi di Babakan Tiga No. 82, Ciwidey, Kabupaten Bandung, Jawa Barat.
+        </p>
+        <p class="about-desc">
+            Sekolah ini membekali siswanya dengan keterampilan kerja yang relevan melalui berbagai program kejuruan dan fasilitas pembelajaran yang aktif dan menyeluruh.
+        </p>
+        <p class="about-desc">
+            SMK swasta ini didirikan pertama kali pada tahun 1972. Sekarang SMK Budi Bakti Ciwidey masih menggunakan program kurikulum belajar SMK 2013 REV.
+        </p>
+        <p class="about-desc" style="font-size: 0.8rem; color: var(--gray-text); border-top: 1px solid #EEE; padding-top: 10px;">
+            Kepala Sekolah: Ahmad Fadhla Fauzan<br>
+            Aparatur Operasional: Soleh Mahmudin
+        </p>
+    </section>
+
+    <section class="unggulan-section">
+        <h2 class="section-title">Program Kegiatan Utama</h2>
+        
+        <div class="unggulan-card">
+            <div class="unggulan-top-row">
+                <div class="unggulan-num">1</div>
+                <div class="unggulan-content">
+                    <h4>Kegiatan PPKKM</h4>
+                </div>
+            </div>
+            <img src="kegiatanppkm.jpeg" alt="Kegiatan PPKKM" class="unggulan-card-img">
+            <p>Membantu siswa baru beradaptasi dengan lingkungan sekolah dan menanamkan karakter disiplin sejak awal.</p>
+        </div>
+
+        <div class="unggulan-card">
+            <div class="unggulan-top-row">
+                <div class="unggulan-num">2</div>
+                <div class="unggulan-content">
+                    <h4>Kegiatan Kunjungan Industri</h4>
+                </div>
+            </div>
+            <img src="kegiatankunjunganindustri.jpeg" alt="Kegiatan Kunjungan Industri" class="unggulan-card-img">
+            <p>Memberikan pengalaman belajar langsung di dunia kerja agar wawasan industri semakin luas.</p>
+        </div>
+
+        <div class="unggulan-card">
+            <div class="unggulan-top-row">
+                <div class="unggulan-num">3</div>
+                <div class="unggulan-content">
+                    <h4>Kegiatan Praktik Kerja Lapangan</h4>
+                </div>
+            </div>
+            <img src="kegiatanprakikkerjalapangan.jpeg" alt="Kegiatan Praktik Kerja Lapangan" class="unggulan-card-img">
+            <p>Membekali siswa dengan pengalaman kerja nyata untuk meningkatkan keterampilan dan kesiapan karier.</p>
+        </div>
+    </section>
+
+    <section id="jurusan">
+        <h2 class="section-title">Pilihan Jurusan</h2>
+
+        <div class="jurusan-card">
+            <div class="jurusan-header">
+                <div class="jurusan-title-area">
+                    Bisnis Daring & Pemasaran
+                </div>
+                <span>BDP</span>
+            </div>
+            <img src="bedepee.jpeg" alt="Sampul Jurusan Bisnis Daring" class="jurusan-banner-img">
+            <div class="jurusan-body">
+                <p>Jurusan yang mempelajari strategi pemasaran, pelayanan pelanggan, serta pengelolaan bisnis dan penjualan secara konvensional maupun digital.</p>
+            </div>
+        </div>
+
+        <div class="jurusan-card">
+            <div class="jurusan-header">
+                <div class="jurusan-title-area">
+                    Rekayasa Perangkat Lunak
+                </div>
+                <span>RPL</span>
+            </div>
+            <img src="erpeel.jpeg" alt="Sampul Jurusan RPL" class="jurusan-banner-img">
+            <div class="jurusan-body">
+                <p>Jurusan yang mempelajari pemrograman berbasis komputer, pembuatan aplikasi, pengembangan website, dan pengelolaan perangkat lunak.</p>
+            </div>
+        </div>
+
+        <div class="jurusan-card">
+            <div class="jurusan-header">
+                <div class="jurusan-title-area">
+                    Desain Komunikasi Visual
+                </div>
+                <span>DKV</span>
+            </div>
+            <img src="dkv.jpeg" alt="Sampul Jurusan DKV" class="jurusan-banner-img">
+            <div class="jurusan-body">
+                <p>Jurusan yang mempelajari desain grafis, fotografi, videografi, editing, dan pembuatan berbagai macam karya visual kreatif.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="problem-section">
+        <h2 class="section-title" style="color: var(--white);">Tantangan & Solusi</h2>
+        
+        <div class="problem-box">
+            <div class="problem-text">Masalah: Sulit mendapat pekerjaan di era pesaing yang semakin ketat</div>
+            <div class="solution-text">Solusi: Menyiapkan siswa agar siap bersaing di dunia kerja modern.</div>
+        </div>
+
+        <div class="problem-box">
+            <div class="problem-text">Masalah: Bingung memilih jurusan sesuai bakat dan minat</div>
+            <div class="solution-text">Solusi: Program keahlian relevan dengan kebutuhan industri.</div>
+        </div>
+
+        <div class="problem-box">
+            <div class="problem-text">Masalah: Khawatir skill tidak sesuai kebutuhan dunia industri</div>
+            <div class="solution-text">Solusi: Kurikulum berbasis industri yang selalu disesuaikan dengan kebutuhan dunia kerja terbaru.</div>
+        </div>
+    </section>
+
+    <section class="benefits-section">
+        <h2 class="section-title">Mengapa Memilih Kami?</h2>
+        <div class="benefit-grid">
+            <div class="benefit-item">
+                <h4>Kuasai Skill Standar Industri</h4>
+                <p>Kurikulum kami dirancang agar kamu punya skill nyata yang langsung dicari dan siap diserap oleh dunia industri.</p>
+            </div>
+            <div class="benefit-item">
+                <h4>Koneksi Mitra Luas</h4>
+                <p>Dapatkan kesempatan magang dan kerja di berbagai perusahaan retail, multimedia, dan bisnis terkemuka.</p>
+            </div>
+            <div class="benefit-item">
+                <h4>Praktik Standar Industri</h4>
+                <p>Belajar lebih seru dan optimal dengan fasilitas lab modern yang sesuai dengan perkembangan teknologi masa kini.</p>
+            </div>
+            <div class="benefit-item">
+                <h4>Banyak Pilihan Ekskul</h4>
+                <p>Temukan komunitas hobi kamu lewat beragam pilihan ekskul menarik. Jadilah siswa aktif, kreatif, dan penuh prestasi!</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="steps-section">
+        <h2 class="section-title">Langkah-langkah Pendaftaran</h2>
+        <div class="steps-grid">
+            
+            <div class="step-card">
+                <div class="step-badge">1</div>
+                <div class="step-icon">📱</div>
+                <h4>1. Isi Formulir Online</h4>
+                <p>Isi data dirimu lengkap via formulir online yang tersedia.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-badge">2</div>
+                <div class="step-icon">📋</div>
+                <h4>2. Verifikasi Dokumen</h4>
+                <p>Kirim berkas pendaftaran untuk diverifikasi tim panitia.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-badge">3</div>
+                <div class="step-icon">💳</div>
+                <h4>3. Pembayaran & Administrasi</h4>
+                <p>Selesaikan proses pembayaran biaya pendidikan.</p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-badge">4</div>
+                <div class="step-icon">🏫</div>
+                <h4>4. Siap Belajar!</h4>
+                <p>Kamu resmi menjadi siswa baru SMK Budi Bakti Ciwidey.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="testi-section">
+        <h2 class="section-title">Testimoni Alumni</h2>
+        <div class="testi-card">
+            <img src="fotoalumni.jpeg" alt="Foto Arla Jahira Sipa" class="testi-img">
+            <p class="testi-quote">
+                "3 bulan setelah lulus saya langsung diterima bekerja di Yomart. Pembelajaran yang menggabungkan teori and praktik membantu saya lebih cepat beradaptasi di dunia kerja. Saya juga pernah mendapat tawaran di bidang digital marketing dan meraih Juara I Matematika se-Bandung Raya."
+            </p>
+            <div class="testi-profile">
+                <span class="testi-name">Arla Jahira Sipa</span>
+                <span class="testi-role">Alumni 2024 - Jurusan BDP</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-footer">
+        <h2>Sisa 50 Peluang, Jangan Jadi Penonton!</h2>
+        <p>Amankan kursimu sekarang juga!</p>
+        <a href="https://wa.me/6283193284383" target="_blank" class="btn-whatsapp">Gabung Sekarang</a>
+    </section>
+
+    <footer id="contact">
+        <p><strong>SMK Budi Bakti Ciwidey</strong></p>
+        <p>Jl. Babakan Tiga No. 82, Ciwidey, Kab. Bandung, Jawa Barat</p>
+        <p style="margin-top: 15px; font-size: 0.75rem; color: #888;">&copy; 2026 SMK Budi Bakti Ciwidey. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
